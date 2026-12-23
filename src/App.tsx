@@ -280,7 +280,6 @@ export default function App() {
             <a href="#experience">Expérience</a>
             <a href="#formation">Formation</a>
             <a href="#apropos">À propos</a>
-            <a href={import.meta.env.BASE_URL + "LICENCES.txt"}>Licences</a>
             <a href="#top">Haut de page</a>
           </nav>
         </footer>
