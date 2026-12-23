@@ -18,6 +18,7 @@
 .sy-root.sy-block .sy-sec.sy-line{border-top:1px solid var(--line);padding-top:clamp(64px,11vh,128px)}
 /* Textes utiles au recruteur : plus grands et plus contrastés que dans le modèle */
 .sy-root .sy-rwork{font-size:14px;letter-spacing:0;text-transform:none;line-height:1.55}
+.sy-root .sy-ryear{text-transform:none;letter-spacing:0;text-align:right}
 .sy-root .sy-ryear,.sy-root .sy-ckind{font-size:12px}
 .sy-root .sy-label p{font-size:13px;letter-spacing:0;text-transform:none;opacity:1}
 .sy-root .sy-ckind,.sy-root .sy-cblurb{opacity:1}
@@ -50,3 +51,6 @@
 @media (prefers-reduced-motion:reduce){
   .sb-shot img,.sb-shot::after,.sy-root .sy-cimg img,.sy-root .sy-cimg::after,.sy-root .sy-win img,.sy-root .sy-win::after{transition:none}
 }
+
+/* Expérience et formation : mêmes colonnes d'une ligne à l'autre */
+@media (min-width:821px){.sy-root .sy-row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 19ch}}

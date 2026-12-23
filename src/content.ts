@@ -37,18 +37,26 @@ export const CARDS = [
 export const EXPERIENCE = [
   {
     name: "Main Line Bounce",
-    work: "Pennsylvanie, États-Unis. Site créé en autonomie, échanges avec le client en anglais, guide de gestion.",
+    work: "Développeur web, Pennsylvanie (États-Unis). Site de location créé en autonomie à partir d'une maquette : paiements Stripe, clés API et saisies protégées. Échanges avec le client en anglais.",
     date: "Juillet 2026",
   },
   {
     name: "Argano",
-    work: "Découverte de SAP et des usages d'un ERP dans un grand groupe industriel.",
+    work: "Stage de découverte de l'environnement SAP. Observation des usages d'un ERP et des outils informatiques dans un contexte professionnel.",
     date: "Juin 2026",
   },
+]
+
+export const EDUCATION = [
   {
-    name: "Sup de Vinci",
-    work: "Bachelor informatique, 2e année, La Défense. Après un bac général Physique-Chimie et SVT.",
-    date: "Depuis 2025",
+    name: "Sup de Vinci, La Défense",
+    work: "Bachelor informatique, 2e année. Systèmes, réseaux, environnements IT et cybersécurité.",
+    date: "2025 – aujourd'hui",
+  },
+  {
+    name: "Lycée Jean-Jacques Rousseau",
+    work: "Baccalauréat général, Physique-Chimie et SVT.",
+    date: "2022 – 2025",
   },
 ]
 

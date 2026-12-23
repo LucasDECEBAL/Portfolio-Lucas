@@ -2,7 +2,7 @@
 import * as React from "react"
 import Blueprint from "./components/Blueprint"
 import { Board, clamp01, damp, reduced } from "./components/Board"
-import { CARDS, CV, EMAIL, EXPERIENCE, GITHUB, LINKEDIN, NAME, SKILLS, image } from "./content"
+import { CARDS, CV, EDUCATION, EMAIL, EXPERIENCE, GITHUB, LINKEDIN, NAME, SKILLS, image } from "./content"
 
 const delay = (d: string) => ({ "--d": d }) as React.CSSProperties
 const order = (i: number) => ({ "--i": i }) as React.CSSProperties
@@ -86,6 +86,26 @@ function Skills() {
         </li>
       ))}
     </ol>
+  )
+}
+
+function Rows({ id, title, intro, rows }: { id: string; title: string; intro: string; rows: typeof EXPERIENCE }) {
+  return (
+    <section className="sy-sec sy-cols sy-line" id={id} aria-labelledby={id + "-h"}>
+      <header className="sy-label" data-rv="">
+        <h2 id={id + "-h"}>{title}</h2>
+        <p>{intro}</p>
+      </header>
+      <ul className="sy-rows">
+        {rows.map((r, i) => (
+          <li key={r.name} className="sy-row" data-rv="" style={order(i)}>
+            <span className="sy-rname">{r.name}</span>
+            <span className="sy-rwork">{r.work}</span>
+            <span className="sy-ryear">{r.date}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 
@@ -216,21 +236,8 @@ export default function App() {
         <div className="sy-sep">
           <Blueprint />
         </div>
-        <section className="sy-sec sy-cols sy-line" id="experience" aria-labelledby="experience-h">
-          <header className="sy-label" data-rv="">
-            <h2 id="experience-h">Expérience</h2>
-            <p>Deux stages et une formation en cours.</p>
-          </header>
-          <ul className="sy-rows">
-            {EXPERIENCE.map((e, i) => (
-              <li key={e.name} className="sy-row" data-rv="" style={order(i)}>
-                <span className="sy-rname">{e.name}</span>
-                <span className="sy-rwork">{e.work}</span>
-                <span className="sy-ryear">{e.date}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Rows id="experience" title="Expérience" intro="Deux expériences en entreprise, en France et aux États-Unis." rows={EXPERIENCE} />
+        <Rows id="formation" title="Formation" intro="En Bachelor, avant une 3e année en alternance." rows={EDUCATION} />
       </div>
 
       <div className="sb-root">
@@ -274,6 +281,7 @@ export default function App() {
             <a href="#projets">Projets</a>
             <a href="#apropos">À propos</a>
             <a href="#experience">Expérience</a>
+            <a href="#formation">Formation</a>
             <a href={import.meta.env.BASE_URL + "LICENCES.txt"}>Licences</a>
             <a href="#top">Haut de page</a>
           </nav>
