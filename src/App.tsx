@@ -2,8 +2,9 @@
 import * as React from "react"
 import Blueprint from "./components/Blueprint"
 import { Board, clamp01, damp, reduced } from "./components/Board"
+import { ContactCard } from "./components/ContactCard"
 import { SkillTags } from "./components/SkillTags"
-import { CARDS, CORE_SKILLS, CV, EDUCATION, EMAIL, EXPERIENCE, GITHUB, LINKEDIN, LOOKING_FOR, MORE_SKILLS, NAME, image } from "./content"
+import { CARDS, CORE_SKILLS, CV, EDUCATION, EMAIL, EXPERIENCE, GITHUB, LOOKING_FOR, MORE_SKILLS, NAME, image } from "./content"
 
 const delay = (d: string) => ({ "--d": d }) as React.CSSProperties
 const order = (i: number) => ({ "--i": i }) as React.CSSProperties
@@ -261,29 +262,9 @@ export default function App() {
         <main className="sb-page">
           <section className="sb-contact" id="contact" aria-labelledby="contact-h">
             <h2 className="sb-h2" id="contact-h" data-sb-reveal>
-              Une alternance à proposer ?
+              Une alternance à me proposer ?
             </h2>
-            <a className="sb-mail" href={mail} data-sb-reveal>
-              {EMAIL}
-            </a>
-            <div className="sb-row" data-sb-reveal aria-hidden="true">
-              {Array.from({ length: 24 }, (_, i) => (
-                <span className="sb-sw sb-sw-s" key={i} style={order(i)}>
-                  <span className="sb-sw-knob" />
-                </span>
-              ))}
-            </div>
-            <div className="sb-actions">
-              <a className="sb-cta sb-cta-blue" href={CV} download>
-                Télécharger le CV
-              </a>
-              <a className="sb-cta sb-cta-ink" href={LINKEDIN} {...external}>
-                LinkedIn
-              </a>
-              <a className="sb-cta sb-cta-ink" href={GITHUB} {...external}>
-                GitHub
-              </a>
-            </div>
+            <ContactCard />
           </section>
         </main>
         <footer className="sb-foot">
