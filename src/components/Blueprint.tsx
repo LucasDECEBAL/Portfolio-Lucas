@@ -8,14 +8,14 @@ export type SynapseSlot = "star" | "links" | "eye" | "coral"
 export type SynapseToken = string | { slot: SynapseSlot } | { box: string }
 export type SynapseAgent = { name: string; color: string }
 
-const LEAD: SynapseToken[] = ["Je crée des", { box: "sites web" }, { slot: "star" }, "et j'automatise des tâches.", { slot: "links" }]
-const BODY: SynapseToken[] = ["Je me forme à la cybersécurité", { slot: "eye" }, "et j'apprends en construisant", { slot: "coral" }, "des outils concrets."]
+const LEAD: SynapseToken[] = ["Je me spécialise en", { box: "cybersécurité" }, { slot: "star" }, "systèmes et réseaux.", { slot: "links" }]
+const BODY: SynapseToken[] = ["J'apprends en pratiquant", { slot: "eye" }, "et je construis", { slot: "coral" }, "mes propres outils."]
 
 const AGENTS: SynapseAgent[] = [
-  { name: "JavaScript", color: "#1F2FB0" },
-  { name: "Python", color: "#5468FF" },
-  { name: "Linux", color: "#0B1240" },
-  { name: "SQL", color: "#3346D8" },
+  { name: "Linux", color: "#1F2FB0" },
+  { name: "Cisco", color: "#5468FF" },
+  { name: "Python", color: "#0B1240" },
+  { name: "Bash", color: "#3346D8" },
 ]
 
 const SLOT_LABEL: Record<SynapseSlot, string> = { star: "spark.svg", links: "links.svg", eye: "eye.svg", coral: "coral.webp" }
