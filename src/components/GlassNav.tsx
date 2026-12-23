@@ -1,5 +1,6 @@
 /* Menu "liquid glass" : il flotte et déforme ce qui passe derrière, comme une lentille. */
 import * as React from "react"
+import { GlassBubble } from "./GlassBubble"
 
 const LINKS = [
   { href: "#competences", label: "Compétences" },
@@ -18,9 +19,33 @@ function lensMap(w: number, h: number) {
 /** Seuls les navigateurs Chromium (Chrome, Edge, Opera, Brave) savent déformer l'arrière-plan ; ailleurs, verre dépoli simple. */
 const canBend = () => "userAgentData" in navigator
 
+/** Lien de la section affichée, ou null tant qu'on est sur l'accueil. */
+function useCurrentLink() {
+  const [current, setCurrent] = React.useState<string | null>(null)
+  React.useEffect(() => {
+    const update = () => {
+      const line = innerHeight * 0.45
+      const passed = LINKS.filter((l) => (document.querySelector(l.href)?.getBoundingClientRect().top ?? Infinity) <= line)
+      const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4
+      setCurrent((atEnd ? LINKS[LINKS.length - 1] : passed[passed.length - 1])?.href ?? null)
+    }
+    update()
+    addEventListener("scroll", update, { passive: true })
+    addEventListener("resize", update)
+    return () => {
+      removeEventListener("scroll", update)
+      removeEventListener("resize", update)
+    }
+  }, [])
+  return current
+}
+
 export function GlassNav() {
   const ref = React.useRef<HTMLElement>(null)
   const id = React.useId().replace(/:/g, "")
+  const current = useCurrentLink()
+  const [hovered, setHovered] = React.useState<string | null>(null)
+  const [target, setTarget] = React.useState<HTMLElement | null>(null)
   const [size, setSize] = React.useState({ w: 0, h: 0 })
 
   React.useEffect(() => {
@@ -31,6 +56,11 @@ export function GlassNav() {
     return () => ro.disconnect()
   }, [])
 
+  React.useEffect(() => {
+    const href = hovered ?? current
+    setTarget(href ? (ref.current?.querySelector<HTMLElement>(`a[href="${href}"]`) ?? null) : null)
+  }, [hovered, current])
+
   const bend = size.w > 0
   return (
     <>
@@ -40,9 +70,16 @@ export function GlassNav() {
         data-bend={bend || undefined}
         aria-label="Navigation principale"
         style={bend ? { backdropFilter: `url(#${id}) blur(3px) saturate(1.4)` } : undefined}
+        onPointerLeave={() => setHovered(null)}
       >
+        <GlassBubble target={target} />
         {LINKS.map((l) => (
-          <a key={l.href} href={l.href}>
+          <a
+            key={l.href}
+            href={l.href}
+            aria-current={l.href === current ? "location" : undefined}
+            onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(l.href)}
+          >
             {l.label}
           </a>
         ))}
