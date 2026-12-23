@@ -72,11 +72,11 @@ export const EDUCATION = [
 export const CORE_SKILLS = [
   {
     title: "Cybersécurité",
-    skills: ["Analyse de surface d'attaque", "Analyse de logs", "Nmap", "Sécurisation des entrées", "Gestion des secrets", "Root Me", "TryHackMe", "Hygiène et bonnes pratiques"],
+    skills: ["Analyse de surface d'attaque", "Analyse de logs", "Veille CVE (CERT-FR)", "Nmap", "Sécurisation des entrées", "Gestion des secrets", "Root Me", "TryHackMe", "Hygiène et bonnes pratiques"],
   },
   {
     title: "Systèmes",
-    skills: ["Linux (Ubuntu, AlmaLinux)", "Windows Server 2025", "Windows 10/11", "Hyper-V", "VMware", "Supervision"],
+    skills: ["Linux (Ubuntu, AlmaLinux)", "Windows Server 2025", "Active Directory (AD DS)", "WDS", "Windows 10/11", "Hyper-V", "VMware", "Supervision"],
   },
   {
     title: "Réseaux",
