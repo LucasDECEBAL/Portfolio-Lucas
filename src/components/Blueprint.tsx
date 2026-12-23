@@ -771,10 +771,10 @@ export default function Blueprint() {
               </svg>
             </Obj>
             <div className="sy-obj sy-wire"><i /></div>
-            <Obj className="sy-photo" label="veille-ia.webp" depth={7}>
+            <Obj className="sy-photo" label="cve-watch.webp" depth={7}>
               <div className="sy-win">
                 <span className="sy-winbar"><i /></span>
-                <img src={import.meta.env.BASE_URL + "assets/images/veille-ia.webp"} alt="" width={740} height={484} loading="lazy" draggable={false} />
+                <img src={import.meta.env.BASE_URL + "assets/images/cve-watch.webp"} alt="" width={740} height={484} loading="lazy" draggable={false} />
               </div>
             </Obj>
             <div className="sy-obj sy-globe"><div className="sy-par" style={{ "--d": 5 } as CSSVars}><Globe /></div></div>
