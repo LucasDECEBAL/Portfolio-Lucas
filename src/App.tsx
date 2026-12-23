@@ -251,11 +251,11 @@ export default function App() {
             ))}
           </div>
         </section>
+        <Rows id="experience" title="Expérience" intro="Un site livré à un client américain et un stage de découverte." rows={EXPERIENCE} />
+        <Rows id="formation" title="Formation" intro="En Bachelor, avant une 3e année en alternance." rows={EDUCATION} />
         <div className="sy-sep">
           <Blueprint />
         </div>
-        <Rows id="experience" title="Expérience" intro="Un site livré à un client américain et un stage de découverte." rows={EXPERIENCE} />
-        <Rows id="formation" title="Formation" intro="En Bachelor, avant une 3e année en alternance." rows={EDUCATION} />
       </div>
 
       <div className="sb-root">
@@ -270,10 +270,11 @@ export default function App() {
         <footer className="sb-foot">
           <span className="sb-meta">© 2026 {NAME}</span>
           <nav className="sb-foot-nav sb-meta" aria-label="Pied de page">
+            <a href="#competences">Compétences</a>
             <a href="#projets">Projets</a>
-            <a href="#apropos">À propos</a>
             <a href="#experience">Expérience</a>
             <a href="#formation">Formation</a>
+            <a href="#apropos">À propos</a>
             <a href={import.meta.env.BASE_URL + "LICENCES.txt"}>Licences</a>
             <a href="#top">Haut de page</a>
           </nav>

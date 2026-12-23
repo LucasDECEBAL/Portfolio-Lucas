@@ -30,7 +30,7 @@
   .sb-root .sb-nav a:not([href="#projets"]){display:none}
   .sb-root .sb-project,.sb-root .sb-project.is-flip{grid-template-columns:minmax(0,1fr)}
 }
-.sy-sep{border-top:1px solid var(--line)}
+.sy-sep{border-block:1px solid var(--line)}
 
 /* Captures en bichromie : les noirs deviennent bleus, les blancs restent blancs.
    Au survol ou au focus, le projet retrouve ses vraies couleurs. */
