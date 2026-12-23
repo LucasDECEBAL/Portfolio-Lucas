@@ -6,7 +6,7 @@ import { ContactCard } from "./components/ContactCard"
 import { GlassNav } from "./components/GlassNav"
 import { HoverButton } from "./components/HoverButton"
 import { SkillTags } from "./components/SkillTags"
-import { CARDS, CORE_SKILLS, CV, EDUCATION, EMAIL, EXPERIENCE, GITHUB, LOOKING_FOR, MORE_SKILLS, NAME, image } from "./content"
+import { CARDS, CORE_SKILLS, CV, EDUCATION, EMAIL, EXPERIENCE, GITHUB, LOOKING_FOR, MORE_SKILLS, NAME, TEXT_PROJECTS, image } from "./content"
 
 const delay = (d: string) => ({ "--d": d }) as React.CSSProperties
 const order = (i: number) => ({ "--i": i }) as React.CSSProperties
@@ -99,6 +99,20 @@ function Skills() {
   )
 }
 
+function RowList({ rows }: { rows: typeof EXPERIENCE }) {
+  return (
+    <ul className="sy-rows">
+      {rows.map((r, i) => (
+        <li key={r.name} className="sy-row" data-rv="" style={order(i)}>
+          <span className="sy-rname">{r.name}</span>
+          <span className="sy-rwork">{r.work}</span>
+          <span className="sy-ryear">{r.date}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function Rows({ id, title, intro, rows }: { id: string; title: string; intro: string; rows: typeof EXPERIENCE }) {
   return (
     <section className="sy-sec sy-cols sy-line" id={id} aria-labelledby={id + "-h"}>
@@ -106,15 +120,7 @@ function Rows({ id, title, intro, rows }: { id: string; title: string; intro: st
         <h2 id={id + "-h"}>{title}</h2>
         <p>{intro}</p>
       </header>
-      <ul className="sy-rows">
-        {rows.map((r, i) => (
-          <li key={r.name} className="sy-row" data-rv="" style={order(i)}>
-            <span className="sy-rname">{r.name}</span>
-            <span className="sy-rwork">{r.work}</span>
-            <span className="sy-ryear">{r.date}</span>
-          </li>
-        ))}
-      </ul>
+      <RowList rows={rows} />
     </section>
   )
 }
@@ -237,26 +243,29 @@ export default function App() {
         <section className="sy-sec sy-cols" aria-labelledby="autres-h">
           <header className="sy-label" data-rv="">
             <h2 id="autres-h">Autres projets</h2>
-            <p>Sécurité, automatisation et IA. Chaque carte ouvre le code source.</p>
+            <p>Systèmes, sécurité, automatisation et IA. Chaque carte ouvre le code source.</p>
           </header>
-          <div className="sy-cards">
-            {CARDS.map((p, i) => (
-              <a key={p.title} className="sy-card" href={p.href} {...external} data-rv="" style={order(i)}>
-                <span className="sy-cimg">
-                  <img src={image(p.image)} alt={"Capture de " + p.title} width={740} height={484} loading="lazy" draggable={false} />
-                  <b className="sy-tag" aria-hidden="true">
-                    {p.image}
-                  </b>
-                </span>
-                <span className="sy-cmeta">{p.status}</span>
-                <span className="sy-ctitle">{p.title}</span>
-                <span className="sy-ckind">{p.kind}</span>
-                <span className="sy-cblurb">{p.blurb}</span>
-              </a>
-            ))}
+          <div className="pf-others">
+            <RowList rows={TEXT_PROJECTS} />
+            <div className="sy-cards">
+              {CARDS.map((p, i) => (
+                <a key={p.title} className="sy-card" href={p.href} {...external} data-rv="" style={order(i)}>
+                  <span className="sy-cimg">
+                    <img src={image(p.image)} alt={"Capture de " + p.title} width={740} height={484} loading="lazy" draggable={false} />
+                    <b className="sy-tag" aria-hidden="true">
+                      {p.image}
+                    </b>
+                  </span>
+                  <span className="sy-cmeta">{p.status}</span>
+                  <span className="sy-ctitle">{p.title}</span>
+                  <span className="sy-ckind">{p.kind}</span>
+                  <span className="sy-cblurb">{p.blurb}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
-        <Rows id="experience" title="Expérience" intro="Un serveur Windows administré en projet scolaire, un site livré à un client américain et un stage de découverte." rows={EXPERIENCE} />
+        <Rows id="experience" title="Expérience" intro="Un site livré à un client américain et un stage de découverte." rows={EXPERIENCE} />
         <Rows id="formation" title="Formation" intro="En Bachelor, avant une 3e année en alternance." rows={EDUCATION} />
         <div className="sy-sep">
           <Blueprint />

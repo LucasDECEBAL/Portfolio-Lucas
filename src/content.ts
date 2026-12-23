@@ -50,12 +50,16 @@ export const CARDS = [
   },
 ]
 
-export const EXPERIENCE = [
+/** Projets sans capture, affichés en ligne au-dessus des cartes. */
+export const TEXT_PROJECTS = [
   {
     name: "Serveur Windows",
-    work: "Projet scolaire. Installation et administration de Windows Server 2025 : Active Directory (AD DS), DNS, DHCP et Windows Deployment Services. Comptes créés par script PowerShell, groupes de sécurité et unités d'organisation.",
-    date: "2026",
+    work: "Installation et administration de Windows Server 2025 : Active Directory (AD DS), DNS, DHCP et Windows Deployment Services. Comptes créés par script PowerShell, groupes de sécurité et unités d'organisation.",
+    date: "Projet scolaire, 2026",
   },
+]
+
+export const EXPERIENCE = [
   {
     name: "Main Line Bounce",
     work: "Développeur web, Pennsylvanie (États-Unis). Site de location créé en autonomie à partir d'une maquette : paiements Stripe, clés API et saisies protégées. Échanges avec le client en anglais.",
