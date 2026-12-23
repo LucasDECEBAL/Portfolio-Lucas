@@ -3,9 +3,11 @@ import * as React from "react"
 
 const EXIT_MS = 200
 
-export function SkillTags({ label, skills, initialCount = 7 }: { label: string; skills: string[]; initialCount?: number }) {
+export function SkillTags({ label, skills, initialCount: limit = 7 }: { label: string; skills: string[]; initialCount?: number }) {
   const [state, setState] = React.useState<"closed" | "open" | "closing">("closed")
   const id = React.useId()
+  // inutile de replier une ou deux compétences seulement
+  const initialCount = skills.length - limit < 3 ? skills.length : limit
   const extra = skills.length - initialCount
 
   React.useEffect(() => {
