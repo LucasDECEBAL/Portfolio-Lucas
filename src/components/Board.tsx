@@ -174,6 +174,8 @@ export function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObj
     let L: BoardLayout | null = null
     let n = 0
     let on = new Uint8Array(0)
+    // les interrupteurs du prénom, les seuls qui peuvent être allumés
+    let home = new Uint8Array(0)
     let from = new Float32Array(0)
     let start = new Float32Array(0)
     let lean = new Float32Array(0)
@@ -185,7 +187,7 @@ export function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObj
     let waveAt = -1
     let visible = true
     const ptr = { x: -1e4, y: -1e4, inside: false, fine: false }
-    let stroke: { mode: number; seen: Set<number>; lx: number; ly: number } | null = null
+    let stroke: { seen: Set<number>; lx: number; ly: number } | null = null
 
     // the field powers up in a diagonal sweep (0 to 0.55 s) before the letters flip on
     const shownAt = (i: number) => {
@@ -196,7 +198,7 @@ export function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObj
     const pos = (i: number) => {
       const t = clock - start[i]
       const base = t <= 0 ? from[i] : from[i] + (on[i] - from[i]) * (still ? 1 : easeInOut(t / FLIP))
-      return clamp01(base + lean[i] * (on[i] ? -0.42 : 0.42))
+      return clamp01(base + lean[i] * (on[i] ? -0.3 : 0.16))
     }
 
     const drawCell = (i: number, p: number, a = 1) => {
@@ -241,8 +243,6 @@ export function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObj
       if (!W || !H) return
       const dpr = Math.min(3, window.devicePixelRatio || 1)
       const quiet = Array.from(host.querySelectorAll("[data-quiet]")).map((el) => boxIn(el as HTMLElement, host))
-      const prev = L
-      const prevOn = on
       L = layoutBoard(W, H, quiet, dpr, word)
       cv.width = Math.round(W * dpr)
       cv.height = Math.round(H * dpr)
@@ -252,6 +252,7 @@ export function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObj
       cv.dataset.word = [L.word.x, L.word.y, L.word.w, L.word.h].map((v) => v.toFixed(1)).join(",")
       n = L.cols * L.rows
       on = new Uint8Array(n)
+      home = new Uint8Array(n)
       from = new Float32Array(n)
       start = new Float32Array(n)
       lean = new Float32Array(n)
@@ -262,14 +263,12 @@ export function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObj
       // relayouts during the opening wave (fonts arriving, the first resize) keep the wave's timing
       const waving = !still && clock < waveAt + 2
       for (const i of L.lit) {
-        on[i] = 1
+        on[i] = home[i] = 1
         if (waving) {
           const c = i % L.cols
           start[i] = waveAt + waveDelay(c, (i - c) / L.cols, c0, wCells)
         } else start[i] = -9
       }
-      // a resize keeps the visitor's flips when the grid kept its shape
-      if (prev && !waving && prev.cols === L.cols && prev.rows === L.rows && prev.pDev === L.pDev && prevOn.length === n) on.set(prevOn)
       ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.clearRect(0, 0, cv.width, cv.height)
       for (let i = 0; i < n; i++) if (!L.quiet[i]) drawCell(i, pos(i), alphaOf(i))
@@ -289,7 +288,7 @@ export function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObj
     }
 
     const flip = (i: number, to: number) => {
-      if (i < 0 || on[i] === to) return
+      if (i < 0 || !home[i] || on[i] === to) return
       from[i] = pos(i)
       lean[i] = 0
       on[i] = to
@@ -309,6 +308,8 @@ export function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObj
       const span = L.cols + L.rows
       for (let i = 0; i < n; i++) {
         if (L.quiet[i]) continue
+        // une lettre éteinte par le visiteur se rallume d'elle-même
+        if (home[i] && !on[i] && !stroke && clock - start[i] > 0.8) flip(i, 1)
         let target = 0
         if (!still) {
           const c = i % L.cols
@@ -350,7 +351,7 @@ export function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObj
           const i = cellAt(stroke.lx + ((p.x - stroke.lx) * s) / steps, stroke.ly + ((p.y - stroke.ly) * s) / steps)
           if (i >= 0 && !stroke.seen.has(i)) {
             stroke.seen.add(i)
-            flip(i, stroke.mode)
+            flip(i, 0)
           }
         }
         stroke.lx = p.x
@@ -362,16 +363,15 @@ export function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObj
       const p = local(e)
       const i = cellAt(p.x, p.y)
       if (i < 0) return
-      const mode = on[i] ? 0 : 1
       if (e.pointerType === "touch") {
         // a tap flips the cell and its four neighbours; scrolling stays the page's
         if (!L) return
         const cols = L.cols
-        for (const j of [i, i - 1, i + 1, i - cols, i + cols]) if (j >= 0 && j < n && Math.abs((j % cols) - (i % cols)) <= 1 && !L.quiet[j]) flip(j, mode)
+        for (const j of [i, i - 1, i + 1, i - cols, i + cols]) if (j >= 0 && j < n && Math.abs((j % cols) - (i % cols)) <= 1 && !L.quiet[j]) flip(j, 0)
         return
       }
-      stroke = { mode, seen: new Set([i]), lx: p.x, ly: p.y }
-      flip(i, mode)
+      stroke = { seen: new Set([i]), lx: p.x, ly: p.y }
+      flip(i, 0)
       try {
         host.setPointerCapture(e.pointerId)
       } catch {
