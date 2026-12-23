@@ -80,7 +80,7 @@ export const CORE_SKILLS = [
   },
   {
     title: "Réseaux",
-    skills: ["Cisco Packet Tracer", "TCP/IP", "Modèle OSI", "VLAN", "DHCP", "DNS", "SSH", "Routeur", "Switch", "ACL", "NAT", "OSPF", "EIGRP", "RIPv2"],
+    skills: ["Cisco Packet Tracer", "VLAN", "ACL", "NAT", "OSPF", "EIGRP", "DHCP", "DNS", "TCP/IP", "Modèle OSI", "SSH", "Routeur", "Switch", "RIPv2"],
   },
 ]
 
