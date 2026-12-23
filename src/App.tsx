@@ -3,7 +3,7 @@ import * as React from "react"
 import Blueprint from "./components/Blueprint"
 import { Board, clamp01, damp, reduced } from "./components/Board"
 import { SkillTags } from "./components/SkillTags"
-import { CARDS, CORE_SKILLS, CV, EDUCATION, EMAIL, EXPERIENCE, GITHUB, LINKEDIN, MORE_SKILLS, NAME, image } from "./content"
+import { CARDS, CORE_SKILLS, CV, EDUCATION, EMAIL, EXPERIENCE, GITHUB, LINKEDIN, LOOKING_FOR, MORE_SKILLS, NAME, image } from "./content"
 
 const delay = (d: string) => ({ "--d": d }) as React.CSSProperties
 const order = (i: number) => ({ "--i": i }) as React.CSSProperties
@@ -127,33 +127,33 @@ export default function App() {
               {NAME}
             </a>
             <nav className="sb-nav sb-in" aria-label="Navigation principale" data-quiet style={delay("0.2s")}>
-              <a href="#projets">Projets</a>
               <a href="#competences">Compétences</a>
+              <a href="#projets">Projets</a>
+              <a href="#experience">Parcours</a>
               <a href="#contact">Contact</a>
             </nav>
           </header>
-          <div className="sb-copy">
-            <h1 className="sb-h1" data-quiet>
-              <span className="sb-vh">{NAME}. </span>
-              <span className="sb-line sb-in" style={delay("1.15s")}>
-                Je cherche une alternance
-              </span>
-              <span className="sb-line sb-in" style={delay("1.5s")}>
-                pour la rentrée 2027.
-              </span>
-            </h1>
-            <div className="sb-side" data-quiet>
-              <p className="sb-lede sb-in" style={delay("1.3s")}>
-                2e année d'informatique, en Île-de-France. 2 semaines en formation, 2 en entreprise. Stage possible dès le 10 mai 2027.
-              </p>
-              <div className="sb-actions sb-in" style={delay("1.5s")}>
-                <a className="sb-cta" href={CV} download>
-                  Télécharger le CV
-                </a>
-                <a className="sb-cta sb-cta-line" href={mail}>
-                  M'écrire
-                </a>
-              </div>
+          <h1 className="pf-h1" data-quiet>
+            <span className="sb-vh">{NAME}. </span>
+            <span className="sb-line">Je cherche une alternance</span>{" "}
+            <span className="sb-line">en systèmes, réseaux et cybersécurité.</span>
+          </h1>
+          <div className="pf-brief" data-quiet>
+            <dl className="pf-facts">
+              {LOOKING_FOR.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="sb-actions">
+              <a className="sb-cta" href={CV} download>
+                Télécharger le CV
+              </a>
+              <a className="sb-cta sb-cta-line" href={mail}>
+                M'écrire
+              </a>
             </div>
           </div>
         </section>

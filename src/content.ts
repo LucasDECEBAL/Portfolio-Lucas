@@ -7,6 +7,14 @@ export const GITHUB = "https://github.com/LucasDECEBAL"
 export const LINKEDIN = "https://www.linkedin.com/in/lucas-decebal-danger/"
 export const image = (file: string) => base + "assets/images/" + file
 
+/** Ce qu'un recruteur doit savoir dès le premier écran. */
+export const LOOKING_FOR = [
+  { label: "Quand", value: "Rentrée 2027, pour ma 3e année" },
+  { label: "Rythme", value: "2 semaines en formation, 2 en entreprise" },
+  { label: "Où", value: "Île-de-France" },
+  { label: "Stage avant", value: "2 mois, dès le 10 mai 2027" },
+]
+
 export const CARDS = [
   {
     title: "WebShield",
