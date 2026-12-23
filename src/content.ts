@@ -10,7 +10,7 @@ export const image = (file: string) => base + "assets/images/" + file
 /** Ce qu'un recruteur doit savoir dès le premier écran. */
 export const LOOKING_FOR = [
   { label: "Quand", value: "Rentrée 2027,\npour ma 3e année" },
-  { label: "Rythme", value: "2 sem. en formation,\n2 sem. en entreprise" },
+  { label: "Rythme", value: "2 sem. en entreprise,\n1 sem. en cours" },
   { label: "Où", value: "Île-de-France" },
   { label: "Stage avant", value: "2 mois,\ndès le 10 mai 2027" },
 ]
