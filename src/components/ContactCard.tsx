@@ -1,5 +1,6 @@
 /* D'après "Profile Card" de Ravi Katiyar (21st.dev), réécrit en paysage, sans photo et aux couleurs du site. */
 import * as React from "react"
+import { HoverButton } from "./HoverButton"
 import { CV, EMAIL, GITHUB, LINKEDIN, NAME } from "../content"
 
 const LINKS = [
@@ -46,12 +47,9 @@ export function ContactCard() {
             </li>
           ))}
         </ul>
-        <a className="sb-cta pf-card-cta" href={mail}>
+        <HoverButton className="pf-card-cta" href={mail}>
           Me contacter
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 17 17 7M8 7h9v9" />
-          </svg>
-        </a>
+        </HoverButton>
         <a className="pf-card-mail" href={mail}>
           {EMAIL}
         </a>

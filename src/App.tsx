@@ -3,6 +3,7 @@ import * as React from "react"
 import Blueprint from "./components/Blueprint"
 import { Board, clamp01, damp, reduced } from "./components/Board"
 import { ContactCard } from "./components/ContactCard"
+import { HoverButton } from "./components/HoverButton"
 import { SkillTags } from "./components/SkillTags"
 import { CARDS, CORE_SKILLS, CV, EDUCATION, EMAIL, EXPERIENCE, GITHUB, LOOKING_FOR, MORE_SKILLS, NAME, image } from "./content"
 
@@ -149,12 +150,12 @@ export default function App() {
               ))}
             </dl>
             <div className="sb-actions">
-              <a className="sb-cta" href={CV} download>
+              <HoverButton icon="down" href={CV} download>
                 Télécharger le CV
-              </a>
-              <a className="sb-cta sb-cta-line" href={mail}>
+              </HoverButton>
+              <HoverButton tone="line" href={mail}>
                 M'écrire
-              </a>
+              </HoverButton>
             </div>
           </div>
         </section>
@@ -189,12 +190,12 @@ export default function App() {
               </p>
               <p className="sb-meta sb-credit">HTML, CSS, JavaScript, 34 suites de tests</p>
               <div className="sb-actions">
-                <a className="sb-cta sb-cta-blue" href="https://lucasdecebal.github.io/kernova/" {...external}>
+                <HoverButton tone="blue" href="https://lucasdecebal.github.io/kernova/" {...external}>
                   Voir le site
-                </a>
-                <a className="sb-cta sb-cta-ink" href={GITHUB + "/kernova"} {...external}>
+                </HoverButton>
+                <HoverButton tone="ink" href={GITHUB + "/kernova"} {...external}>
                   Code source
-                </a>
+                </HoverButton>
               </div>
             </div>
             <div className="sb-spec">
@@ -211,12 +212,12 @@ export default function App() {
               </p>
               <p className="sb-meta sb-credit">HTML, CSS, JavaScript, Stripe, Netlify</p>
               <div className="sb-actions">
-                <a className="sb-cta sb-cta-blue" href="https://mainlinebounce.com/" {...external}>
+                <HoverButton tone="blue" href="https://mainlinebounce.com/" {...external}>
                   Voir le site
-                </a>
-                <a className="sb-cta sb-cta-ink" href={GITHUB + "/mainlinebounce"} {...external}>
+                </HoverButton>
+                <HoverButton tone="ink" href={GITHUB + "/mainlinebounce"} {...external}>
                   Code source
-                </a>
+                </HoverButton>
               </div>
             </div>
             <div className="sb-spec">

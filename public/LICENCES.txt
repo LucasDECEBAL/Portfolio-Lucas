@@ -25,3 +25,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Polices : Funnel Display, Funnel Sans, Martian Mono, JetBrains Mono et Source Serif 4, sous licence SIL Open Font License 1.1.
+
+Interactive Hover Button, Magic UI (https://magicui.design), licence MIT.
