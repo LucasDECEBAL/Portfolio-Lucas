@@ -32,14 +32,6 @@ export const CARDS = [
     image: "cve-watch.webp",
     href: GITHUB + "/cve-watch",
   },
-  {
-    title: "Gymshark Sync",
-    kind: "Node.js · Express · Ollama",
-    status: "Projet collectif",
-    blurb: "Assistant IA interne qui tourne en local. J'ai surtout travaillé sur l'interface du chat.",
-    image: "gymshark-workflows.webp",
-    href: GITHUB + "/Projet-Gymshark---Sync",
-  },
 ]
 
 /** Projets sans capture, affichés en ligne au-dessus des cartes. */

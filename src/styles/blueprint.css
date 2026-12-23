@@ -104,7 +104,7 @@
 .sy-label{display:flex;flex-direction:column;gap:10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;align-self:start}
 .sy-label h2{font-family:SySerif,'Source Serif 4',Georgia,serif;font-weight:300;font-size:clamp(26px,2.4vw,38px);letter-spacing:-.02em;text-transform:none;line-height:1.05}
 .sy-label p{max-width:30ch;opacity:.7;line-height:1.5}
-.sy-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,28px)}
+.sy-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.8vw,28px)}
 .sy-card{display:flex;flex-direction:column;gap:10px;min-width:0}
 .sy-cimg{position:relative;display:block;border:1px solid var(--ink);padding:6px;background:var(--paper);outline:1px solid transparent;outline-offset:5px;transition:outline-color .2s}
 .sy-cimg img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * .12s),filter .4s}

@@ -243,7 +243,7 @@ export default function App() {
         <section className="sy-sec sy-cols" aria-labelledby="autres-h">
           <header className="sy-label" data-rv="">
             <h2 id="autres-h">Autres projets</h2>
-            <p>Systèmes, sécurité, automatisation et IA. Chaque carte ouvre le code source.</p>
+            <p>Systèmes et cybersécurité. Chaque carte ouvre le code source.</p>
           </header>
           <div className="pf-others">
             <RowList rows={TEXT_PROJECTS} />
