@@ -15,7 +15,16 @@ export const LOOKING_FOR = [
   { label: "Stage avant", value: "2 mois,\ndès le 10 mai 2027" },
 ]
 
-export const CARDS = [
+/** Une carte sans `href` n'a pas de code public : elle n'est pas cliquable. */
+export const CARDS: { title: string; kind: string; status: string; blurb: string; image: string; alt?: string; href?: string }[] = [
+  {
+    title: "Serveur Windows",
+    kind: "Windows Server 2025 · PowerShell",
+    status: "Projet scolaire",
+    blurb: "Serveur installé et administré avec Active Directory, DNS, DHCP et WDS. Comptes créés par script, groupes de sécurité et unités d'organisation.",
+    image: "serveur-windows.webp",
+    alt: "Schéma du projet : Windows Server 2025 avec AD DS, DNS, DHCP, WDS et un script PowerShell",
+  },
   {
     title: "WebShield",
     kind: "Python · Cybersécurité",
@@ -31,15 +40,6 @@ export const CARDS = [
     blurb: "Veille qui récupère les avis de sécurité du CERT-FR (ANSSI), garde les produits surveillés et envoie une synthèse sur Discord.",
     image: "cve-watch.webp",
     href: GITHUB + "/cve-watch",
-  },
-]
-
-/** Projets sans capture, affichés en ligne au-dessus des cartes. */
-export const TEXT_PROJECTS = [
-  {
-    name: "Serveur Windows",
-    work: "Installation et administration de Windows Server 2025 : Active Directory (AD DS), DNS, DHCP et Windows Deployment Services. Comptes créés par script PowerShell, groupes de sécurité et unités d'organisation.",
-    date: "Projet scolaire, 2026",
   },
 ]
 

@@ -6,7 +6,7 @@ import { ContactCard } from "./components/ContactCard"
 import { GlassNav } from "./components/GlassNav"
 import { HoverButton } from "./components/HoverButton"
 import { SkillTags } from "./components/SkillTags"
-import { CARDS, CORE_SKILLS, CV, EDUCATION, EMAIL, EXPERIENCE, GITHUB, LOOKING_FOR, MORE_SKILLS, NAME, TEXT_PROJECTS, image } from "./content"
+import { CARDS, CORE_SKILLS, CV, EDUCATION, EMAIL, EXPERIENCE, GITHUB, LOOKING_FOR, MORE_SKILLS, NAME, image } from "./content"
 
 const delay = (d: string) => ({ "--d": d }) as React.CSSProperties
 const order = (i: number) => ({ "--i": i }) as React.CSSProperties
@@ -99,20 +99,6 @@ function Skills() {
   )
 }
 
-function RowList({ rows }: { rows: typeof EXPERIENCE }) {
-  return (
-    <ul className="sy-rows">
-      {rows.map((r, i) => (
-        <li key={r.name} className="sy-row" data-rv="" style={order(i)}>
-          <span className="sy-rname">{r.name}</span>
-          <span className="sy-rwork">{r.work}</span>
-          <span className="sy-ryear">{r.date}</span>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 function Rows({ id, title, intro, rows }: { id: string; title: string; intro: string; rows: typeof EXPERIENCE }) {
   return (
     <section className="sy-sec sy-cols sy-line" id={id} aria-labelledby={id + "-h"}>
@@ -120,7 +106,15 @@ function Rows({ id, title, intro, rows }: { id: string; title: string; intro: st
         <h2 id={id + "-h"}>{title}</h2>
         <p>{intro}</p>
       </header>
-      <RowList rows={rows} />
+      <ul className="sy-rows">
+        {rows.map((r, i) => (
+          <li key={r.name} className="sy-row" data-rv="" style={order(i)}>
+            <span className="sy-rname">{r.name}</span>
+            <span className="sy-rwork">{r.work}</span>
+            <span className="sy-ryear">{r.date}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
@@ -243,15 +237,15 @@ export default function App() {
         <section className="sy-sec sy-cols" aria-labelledby="autres-h">
           <header className="sy-label" data-rv="">
             <h2 id="autres-h">Autres projets</h2>
-            <p>Systèmes et cybersécurité. Chaque carte ouvre le code source.</p>
+            <p>Systèmes et cybersécurité. WebShield et CVE Watch ouvrent leur code source.</p>
           </header>
-          <div className="pf-others">
-            <RowList rows={TEXT_PROJECTS} />
-            <div className="sy-cards">
-              {CARDS.map((p, i) => (
-                <a key={p.title} className="sy-card" href={p.href} {...external} data-rv="" style={order(i)}>
+          <div className="sy-cards">
+            {CARDS.map((p, i) => {
+              const Card = p.href ? "a" : "div"
+              return (
+                <Card key={p.title} className="sy-card" {...(p.href && { href: p.href, ...external })} data-rv="" style={order(i)}>
                   <span className="sy-cimg">
-                    <img src={image(p.image)} alt={"Capture de " + p.title} width={740} height={484} loading="lazy" draggable={false} />
+                    <img src={image(p.image)} alt={p.alt ?? "Capture de " + p.title} width={740} height={484} loading="lazy" draggable={false} />
                     <b className="sy-tag" aria-hidden="true">
                       {p.image}
                     </b>
@@ -260,9 +254,9 @@ export default function App() {
                   <span className="sy-ctitle">{p.title}</span>
                   <span className="sy-ckind">{p.kind}</span>
                   <span className="sy-cblurb">{p.blurb}</span>
-                </a>
-              ))}
-            </div>
+                </Card>
+              )
+            })}
           </div>
         </section>
         <Rows id="experience" title="Expérience" intro="Un site livré à un client américain et un stage de découverte." rows={EXPERIENCE} />

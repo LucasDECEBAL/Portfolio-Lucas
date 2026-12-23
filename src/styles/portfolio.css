@@ -158,5 +158,3 @@
   .sb-root .sb-hero{padding-bottom:84px}
   .sb-foot{padding-bottom:88px}
 }
-/* Projets sans capture au-dessus des cartes */
-.pf-others{display:grid;gap:clamp(28px,4vh,48px);min-width:0}
