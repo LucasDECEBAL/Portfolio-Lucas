@@ -40,31 +40,10 @@ function useCurrentLink() {
   return current
 }
 
-/** Vrai quand on descend dans la page ; un petit retour vers le haut suffit à faire revenir le menu. */
-function useHiddenOnScroll() {
-  const [hidden, setHidden] = React.useState(false)
-  React.useEffect(() => {
-    // Borné à la page : le rebond de Safari en bas d'écran ne compte pas comme une remontée.
-    const position = () => Math.min(Math.max(0, scrollY), document.documentElement.scrollHeight - innerHeight)
-    let last = position()
-    const update = () => {
-      const y = position()
-      if (y < 80) setHidden(false)
-      else if (Math.abs(y - last) < 6) return
-      else setHidden(y > last)
-      last = y
-    }
-    addEventListener("scroll", update, { passive: true })
-    return () => removeEventListener("scroll", update)
-  }, [])
-  return hidden
-}
-
 export function GlassNav() {
   const ref = React.useRef<HTMLElement>(null)
   const id = React.useId().replace(/:/g, "")
   const current = useCurrentLink()
-  const hidden = useHiddenOnScroll()
   const [hovered, setHovered] = React.useState<string | null>(null)
   const [target, setTarget] = React.useState<HTMLElement | null>(null)
   const [size, setSize] = React.useState({ w: 0, h: 0 })
@@ -89,7 +68,6 @@ export function GlassNav() {
         ref={ref}
         className="pf-glass"
         data-bend={bend || undefined}
-        data-hidden={hidden || undefined}
         aria-label="Navigation principale"
         style={bend ? { backdropFilter: `url(#${id}) blur(3px) saturate(1.4)` } : undefined}
         onPointerLeave={() => setHovered(null)}

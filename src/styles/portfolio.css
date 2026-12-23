@@ -143,10 +143,6 @@
 
 /* Menu flottant en liquid glass */
 .pf-glass{--glass-shadow:0 10px 30px -10px rgba(6,10,60,.4);position:fixed;z-index:50;top:14px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:2px;height:52px;padding:0 8px;border-radius:26px;background:rgba(251,251,254,.52);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -7px 12px -7px rgba(255,255,255,.8),var(--glass-shadow)}
-.pf-glass{transition:translate .55s cubic-bezier(.22,1.2,.36,1),scale .55s cubic-bezier(.22,1.2,.36,1)}
-/* Caché en descendant ; il reste visible si on y navigue au clavier */
-.pf-glass[data-hidden]:not(:has(:focus-visible)){translate:-50% var(--glass-away,-90px);scale:.86;pointer-events:none;transition:translate .35s cubic-bezier(.5,0,.8,.4),scale .35s cubic-bezier(.5,0,.8,.4)}
-@media (prefers-reduced-motion:reduce){.pf-glass,.pf-glass[data-hidden]:not(:has(:focus-visible)){scale:none;transition:none}}
 .pf-glass a{position:relative;display:grid;place-items:center;height:38px;padding:0 16px;border-radius:19px;color:#0d1030;font:500 16px/1 "Funnel Sans","Segoe UI",system-ui,sans-serif;text-decoration:none}
 /* La goutte : zone plus large que le menu pour laisser de la place au filtre */
 .pf-drop{position:absolute;inset:-14px;pointer-events:none}
@@ -156,7 +152,7 @@
 .pf-glass:not([data-bend]){background:linear-gradient(rgba(251,251,254,.66),rgba(251,251,254,.48) 55%,rgba(251,251,254,.58));-webkit-backdrop-filter:blur(9px) saturate(1.5);backdrop-filter:blur(9px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),inset 0 1.5px 1px #fff,inset 0 -8px 12px -8px rgba(34,54,217,.3),0 0 0 .5px rgba(34,54,217,.3),var(--glass-shadow)}
 @media (max-width:899px){
   /* ombre courte : au-delà de 12 px, elle serait coupée par le bas de l'écran */
-  .pf-glass{--glass-away:calc(100% + 60px);--glass-shadow:0 3px 10px -2px rgba(6,10,60,.3);top:auto;bottom:max(12px,env(safe-area-inset-bottom))}
+  .pf-glass{--glass-shadow:0 3px 10px -2px rgba(6,10,60,.3);top:auto;bottom:max(12px,env(safe-area-inset-bottom))}
   .pf-glass a{padding:0 11px;font-size:15px}
   /* laisse la place du menu sous les boutons de l'accueil et sous le pied de page */
   .sb-root .sb-hero{padding-bottom:84px}
