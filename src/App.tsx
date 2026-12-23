@@ -61,8 +61,8 @@ function Skills() {
       rows.forEach((row, i) => {
         const { top } = row.getBoundingClientRect()
         if (top > vh * 1.5 && cur[i] === 0) return
-        const target = clamp01((vh * 0.85 - top) / (vh * 0.35))
-        let next = still ? target : damp(cur[i], target, dt, 0.45)
+        const target = clamp01((vh * 0.97 - top) / (vh * 0.14))
+        let next = still ? target : damp(cur[i], target, dt, 0.06)
         if (Math.abs(next - target) < 0.002) next = target
         cur[i] = next
         if (Math.abs(next - shown[i]) > 0.0005 || (next === target && shown[i] !== target)) {
