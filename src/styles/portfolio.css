@@ -118,7 +118,7 @@
   .pf-social a:hover .pf-tip{opacity:1;translate:-50% 0}
   .pf-card-cta:hover svg{transform:translate(3px,-3px)}
 }
-@media (max-width:819px){
+@media (max-width:979px){
   .pf-card{grid-template-columns:minmax(0,1fr)}
   .pf-card-act{justify-items:start;padding:26px 0 0;border-left:0;border-top:1px solid rgba(244,245,250,.28)}
 }
