@@ -88,8 +88,9 @@ export function layoutBoard(W: number, H: number, quiet: Rect[], dpr: number, wo
   for (const lines of word.length > 5 ? [1, 2] : [1]) {
     const bm = wordBitmap(word, lines)
     const pw = (W * (lines === 1 ? 0.9 : 0.86)) / bm.w
-    const ph = band / (bm.h + 2)
-    const p = Math.min(pw, ph, 34)
+    // au moins deux rangées éteintes de chaque côté du prénom, puis autant qu'il en faut pour remplir la bande pile
+    const margin = Math.max(2, Math.ceil((band / Math.min(pw, 34) - bm.h) / 2))
+    const p = band / (bm.h + margin * 2)
     // the name reads best on one line: stack it only when that makes the switches clearly bigger (phones)
     if (p > best.pitch * 1.35) best = { pitch: p, lines }
   }
@@ -105,7 +106,8 @@ export function layoutBoard(W: number, H: number, quiet: Rect[], dpr: number, wo
   const rows = Math.floor((H - oy) / pitch)
   const c0 = Math.floor((cols - bm.w) / 2)
   const quietMask = new Uint8Array(cols * rows)
-  const pad = pitch * 0.9
+  // tolérance d'un demi-pixel : les rangées des bords touchent les textes sans être effacées par l'arrondi
+  const pad = -0.5
   const zones = quiet.map((q) => ({ x: q.x - pad, y: q.y - pad, w: q.w + pad * 2, h: q.h + pad * 2 }))
   for (let r = 0; r < rows; r++)
     for (let c = 0; c < cols; c++) {
