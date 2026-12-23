@@ -73,7 +73,7 @@ export const EDUCATION = [
 export const CORE_SKILLS = [
   {
     title: "Cybersécurité",
-    skills: ["Analyse de surface d'attaque", "Analyse de logs", "Veille CVE (CERT-FR)", "Nmap (en TP)", "Sécurisation des entrées", "Gestion des secrets", "Root Me", "TryHackMe", "Hygiène et bonnes pratiques"],
+    skills: ["Analyse de surface d'attaque", "Analyse de logs", "Veille CVE (CERT-FR)", "Nmap (en TP)", "Sécurisation des entrées", "Gestion des secrets", "Root Me : 8 défis résolus", "TryHackMe : 5 salles terminées", "Hygiène et bonnes pratiques"],
   },
   {
     title: "Systèmes",

@@ -169,7 +169,7 @@ export default function App() {
             <h2 className="sb-h2" id="competences-h">
               Ma spécialisation : systèmes, réseaux et cybersécurité
             </h2>
-            <p className="sb-body">C'est le domaine où je veux progresser en alternance. Je m'entraîne sur Root Me, TryHackMe et Cisco Packet Tracer.</p>
+            <p className="sb-body">C'est le domaine où je veux progresser en alternance. J'ai résolu 8 défis sur Root Me (web, JavaScript, encodage), terminé 5 salles sur TryHackMe et je suis le parcours Pre Security.</p>
           </header>
           <Skills />
           <div className="pf-more-skills" data-sb-reveal>
