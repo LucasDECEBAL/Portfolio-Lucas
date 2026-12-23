@@ -33,14 +33,6 @@ export const CARDS = [
     href: GITHUB + "/cve-watch",
   },
   {
-    title: "Veille IA automatisée",
-    kind: "n8n · Make · OpenAI · Notion",
-    status: "Automatisation",
-    blurb: "Un workflow qui lit des flux RSS, trie les articles, les résume avec l'IA et les archive dans Notion.",
-    image: "veille-ia.webp",
-    href: GITHUB + "/veille-ia-automatique",
-  },
-  {
     title: "Gymshark Sync",
     kind: "Node.js · Express · Ollama",
     status: "Projet collectif",
