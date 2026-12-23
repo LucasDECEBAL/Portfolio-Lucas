@@ -19,7 +19,7 @@ export const CARDS = [
   {
     title: "WebShield",
     kind: "Python · Cybersécurité",
-    status: "En cours",
+    status: "Projet personnel",
     blurb: "Scanner qui vérifie les en-têtes, les cookies et les redirections d'un site, puis produit un rapport lisible.",
     image: "webshield.webp",
     href: GITHUB + "/WebShield",
