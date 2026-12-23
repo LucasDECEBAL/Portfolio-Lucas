@@ -746,7 +746,7 @@ export default function Blueprint() {
                 En bref
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a2.6 2.6 0 0 1 0 5.2 2.6 2.6 0 0 1 0-5.2zM8 9.3a2.6 2.6 0 0 1 0 5.2 2.6 2.6 0 0 1 0-5.2zM1.5 8a2.6 2.6 0 0 1 5.2 0 2.6 2.6 0 0 1-5.2 0zM9.3 8a2.6 2.6 0 0 1 5.2 0 2.6 2.6 0 0 1-5.2 0z" fill="currentColor" /></svg>
               </p>
-              <p className="sy-ess-p">J'aime concevoir des solutions concrètes et travailler sur des projets qui combinent ergonomie, logique métier et qualité technique.</p>
+              <p className="sy-ess-p">J'ai administré un Windows Server, simulé des réseaux sur Packet Tracer et codé mes propres outils de sécurité. Je veux maintenant le faire en entreprise.</p>
               <i className="sy-ess-x" aria-hidden="true" />
             </div>
           </div>
