@@ -9,10 +9,10 @@ export const image = (file: string) => base + "assets/images/" + file
 
 /** Ce qu'un recruteur doit savoir dès le premier écran. */
 export const LOOKING_FOR = [
-  { label: "Quand", value: "Rentrée 2027, pour ma 3e année" },
-  { label: "Rythme", value: "2 semaines en formation, 2 en entreprise" },
+  { label: "Quand", value: "Rentrée 2027,\npour ma 3e année" },
+  { label: "Rythme", value: "2 sem. en formation,\n2 sem. en entreprise" },
   { label: "Où", value: "Île-de-France" },
-  { label: "Stage avant", value: "2 mois, dès le 10 mai 2027" },
+  { label: "Stage avant", value: "2 mois,\ndès le 10 mai 2027" },
 ]
 
 export const CARDS = [
@@ -57,12 +57,12 @@ export const EXPERIENCE = [
 
 export const EDUCATION = [
   {
-    name: "Sup de Vinci, La Défense",
+    name: "Sup de Vinci, La\u00a0Défense",
     work: "Bachelor informatique, 2e année. Systèmes, réseaux, environnements IT et cybersécurité.",
     date: "2025 – aujourd'hui",
   },
   {
-    name: "Lycée Jean-Jacques Rousseau",
+    name: "Lycée Jean\u2011Jacques Rousseau",
     work: "Baccalauréat général, Physique-Chimie et SVT.",
     date: "2022 – 2025",
   },

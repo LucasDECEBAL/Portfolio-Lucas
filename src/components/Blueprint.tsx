@@ -8,7 +8,7 @@ export type SynapseSlot = "star" | "links" | "eye" | "coral"
 export type SynapseToken = string | { slot: SynapseSlot } | { box: string }
 export type SynapseAgent = { name: string; color: string }
 
-const LEAD: SynapseToken[] = ["Je me spécialise en", { box: "cybersécurité" }, { slot: "star" }, "systèmes et réseaux.", { slot: "links" }]
+const LEAD: SynapseToken[] = ["Je me spécialise en", { box: "cybersécurité," }, { slot: "star" }, "systèmes et réseaux.", { slot: "links" }]
 const BODY: SynapseToken[] = ["J'apprends en pratiquant", { slot: "eye" }, "et je construis", { slot: "coral" }, "mes propres outils."]
 
 const AGENTS: SynapseAgent[] = [

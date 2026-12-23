@@ -164,7 +164,7 @@ export default function App() {
             <h2 className="sb-h2" id="competences-h">
               Ma spécialisation : systèmes, réseaux et cybersécurité
             </h2>
-            <p className="sb-body">C'est le métier que je veux apprendre en alternance. Je m'entraîne sur Root Me, TryHackMe et Cisco Packet Tracer.</p>
+            <p className="sb-body">C'est le domaine où je veux progresser en alternance. Je m'entraîne sur Root Me, TryHackMe et Cisco Packet Tracer.</p>
           </header>
           <Skills />
           <div className="pf-more-skills" data-sb-reveal>
@@ -254,7 +254,7 @@ export default function App() {
         <div className="sy-sep">
           <Blueprint />
         </div>
-        <Rows id="experience" title="Expérience" intro="Deux expériences en entreprise, en France et aux États-Unis." rows={EXPERIENCE} />
+        <Rows id="experience" title="Expérience" intro="Un site livré à un client américain et un stage de découverte." rows={EXPERIENCE} />
         <Rows id="formation" title="Formation" intro="En Bachelor, avant une 3e année en alternance." rows={EDUCATION} />
       </div>
 
