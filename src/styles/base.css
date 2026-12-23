@@ -1,0 +1,11 @@
+@font-face{font-family:"Funnel Display";font-weight:600;font-display:swap;src:url("../fonts/funnel-display-600-latin.woff2") format("woff2")}
+@font-face{font-family:"Funnel Sans";font-weight:400 500;font-display:swap;src:url("../fonts/funnel-sans-latin.woff2") format("woff2")}
+@font-face{font-family:"Martian Mono";font-weight:400 500;font-display:swap;src:url("../fonts/martian-mono-latin.woff2") format("woff2")}
+@font-face{font-family:SyMono;font-weight:400 500;font-display:swap;src:url("../fonts/jetbrains-mono-latin.woff2") format("woff2")}
+@font-face{font-family:SySerif;font-weight:300;font-display:swap;src:url("../fonts/source-serif-4-300-latin.woff2") format("woff2")}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:#2236d9 #fbfbfe}
+body{margin:0;background:#fbfbfe}
+svg,img{display:block}
+::selection{background:#2236d9;color:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
