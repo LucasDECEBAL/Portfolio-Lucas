@@ -190,9 +190,9 @@ export default function App() {
             <div className="sb-ptext">
               <h3 className="sb-h2">Kernova</h3>
               <p className="sb-body">
-                Plateforme pour apprendre l'informatique en pratiquant : 273 cours, un terminal Linux simulé et un simulateur réseau (adressage, routage, pare-feu, DNS), sans compte ni abonnement.
+                Plateforme que j'ai créée seul pour apprendre l'informatique en pratiquant : 273 cours, un terminal Linux simulé et un simulateur réseau (adressage, routage, pare-feu, DNS). Sans compte ni abonnement, et vérifiée par 34 suites de tests.
               </p>
-              <p className="sb-meta sb-credit">HTML, CSS, JavaScript, 34 suites de tests</p>
+              <p className="sb-meta sb-credit">HTML, CSS, JavaScript</p>
               <div className="sb-actions">
                 <HoverButton tone="blue" href="https://lucasdecebal.github.io/kernova/" {...external}>
                   Voir le site
