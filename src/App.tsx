@@ -1,7 +1,7 @@
 /* Assemblage des modèles Switchboard et Synapse de Kedhareswer Naidu, licence MIT (voir public/LICENCES.txt). */
 import * as React from "react"
 import Blueprint from "./components/Blueprint"
-import { Board, clamp01, damp, reduced } from "./components/Board"
+import { Board, clamp01, easeInOut, reduced } from "./components/Board"
 import { ContactCard } from "./components/ContactCard"
 import { GlassNav } from "./components/GlassNav"
 import { HoverButton } from "./components/HoverButton"
@@ -43,33 +43,41 @@ function useReveal() {
   }, [])
 }
 
-/** Chaque compétence se déplie et allume son interrupteur au défilement, avec amorti. */
+/** Durée d'ouverture d'une ligne et décalage entre deux lignes qui arrivent ensemble (ms). */
+const OPEN_MS = 1000
+const STAGGER_MS = 140
+
+/** Chaque compétence s'ouvre et allume son interrupteur quand elle arrive à l'écran, puis reste ouverte. */
 function Skills() {
   const listRef = React.useRef<HTMLOListElement>(null)
   React.useEffect(() => {
     const rows = Array.from(listRef.current?.children ?? []) as HTMLElement[]
-    const cur = rows.map(() => 0)
+    if (reduced()) {
+      rows.forEach((row) => row.style.setProperty("--p", "1"))
+      return
+    }
+    const start = rows.map(() => -1)
     const shown = rows.map(() => 0)
-    const still = reduced()
+    let lastStart = 0
     let raf = 0
-    let last = performance.now()
     const tick = (now: number) => {
-      raf = requestAnimationFrame(tick)
-      const dt = Math.min(0.05, (now - last) / 1000)
-      last = now
       const vh = window.innerHeight
       rows.forEach((row, i) => {
+        if (shown[i] === 1) return
         const { top } = row.getBoundingClientRect()
-        if (top > vh * 1.5 && cur[i] === 0) return
-        const target = clamp01((vh * 0.97 - top) / (vh * 0.14))
-        let next = still ? target : damp(cur[i], target, dt, 0.06)
-        if (Math.abs(next - target) < 0.002) next = target
-        cur[i] = next
-        if (Math.abs(next - shown[i]) > 0.0005 || (next === target && shown[i] !== target)) {
-          shown[i] = next
-          row.style.setProperty("--p", next.toFixed(4))
+        if (start[i] < 0) {
+          if (top > vh * 0.86) return
+          start[i] = lastStart = Math.max(now, lastStart + STAGGER_MS)
         }
+        const timed = easeInOut(clamp01((now - start[i]) / OPEN_MS))
+        // en descente rapide, la ligne est forcément ouverte avant d'atteindre le haut de l'écran
+        const forced = clamp01((vh * 0.5 - top) / (vh * 0.3))
+        const p = Math.max(shown[i], timed, forced)
+        if (p === shown[i]) return
+        shown[i] = p
+        row.style.setProperty("--p", p.toFixed(4))
       })
+      if (shown.some((p) => p < 1)) raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
