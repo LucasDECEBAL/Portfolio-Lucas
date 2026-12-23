@@ -24,8 +24,6 @@
 .sy-root .sy-ckind,.sy-root .sy-cblurb{opacity:1}
 .sy-root .sy-cblurb{font-size:17px}
 
-.sb-root .sb-step-d{max-width:44ch}
-.sb-seen{display:block;margin-top:6px;color:var(--sb-cobalt)}
 
 @media (max-width:719px){
   .sb-root .sb-logo{white-space:nowrap}
@@ -54,3 +52,26 @@
 
 /* Expérience et formation : mêmes colonnes d'une ligne à l'autre */
 @media (min-width:821px){.sy-root .sy-row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 19ch}}
+
+/* Compétences : lignes à interrupteurs et tags dépliables */
+.sb-root .sb-process{border-top:0;padding:clamp(56px,7vw,112px) var(--sb-g) 0}
+.pf-skills-h{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px clamp(24px,5vw,96px);align-items:end;padding-bottom:clamp(20px,3vw,40px)}
+.sb-root .sb-step{grid-template-columns:auto minmax(0,1fr) minmax(0,1.5fr)}
+.sb-root .sb-step-d{padding-top:4px}
+.pf-tags{display:grid;justify-items:start;gap:14px}
+.pf-tags ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.sb-root .pf-tag{padding:7px 14px;border-radius:999px;background:#e9ecfb;color:var(--sb-ink);font-size:15px;font-weight:500;line-height:1.35}
+.sb-steps .pf-tag{background:var(--sb-cobalt);color:var(--sb-white)}
+.pf-tag.is-extra{animation:pf-tag-in .32s var(--sb-ease) calc(var(--i)*28ms) backwards}
+.pf-tags[data-state=closing] .is-extra{opacity:0;scale:.8;transition:opacity .2s,scale .2s}
+@keyframes pf-tag-in{from{opacity:0;scale:.8}}
+.sb-root .pf-more{min-height:32px;color:var(--sb-cobalt);font-size:15px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.sb-root .pf-more:hover{text-decoration-thickness:2px}
+.pf-more-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) clamp(24px,5vw,96px);padding-top:clamp(32px,4vw,56px)}
+.sb-root .pf-group-t{font-family:var(--sb-display);font-weight:600;font-size:22px;line-height:1.2;margin-bottom:14px}
+@media (max-width:719px){
+  .pf-skills-h,.pf-more-skills{grid-template-columns:minmax(0,1fr)}
+  .sb-root .sb-step{grid-template-columns:auto minmax(0,1fr)}
+  .sb-root .sb-step-d{grid-column:1 / -1;padding-top:10px}
+}
+@media (prefers-reduced-motion:reduce){.pf-tag.is-extra{animation:none}}

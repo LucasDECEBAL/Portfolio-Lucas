@@ -2,7 +2,8 @@
 import * as React from "react"
 import Blueprint from "./components/Blueprint"
 import { Board, clamp01, damp, reduced } from "./components/Board"
-import { CARDS, CV, EDUCATION, EMAIL, EXPERIENCE, GITHUB, LINKEDIN, NAME, SKILLS, image } from "./content"
+import { SkillTags } from "./components/SkillTags"
+import { CARDS, CORE_SKILLS, CV, EDUCATION, EMAIL, EXPERIENCE, GITHUB, LINKEDIN, MORE_SKILLS, NAME, image } from "./content"
 
 const delay = (d: string) => ({ "--d": d }) as React.CSSProperties
 const order = (i: number) => ({ "--i": i }) as React.CSSProperties
@@ -72,17 +73,15 @@ function Skills() {
   }, [])
   return (
     <ol className="sb-steps" ref={listRef}>
-      {SKILLS.map((s, i) => (
+      {CORE_SKILLS.map((s) => (
         <li className="sb-step" key={s.title}>
           <span className="sb-sw" aria-hidden="true">
             <span className="sb-sw-knob" />
           </span>
-          <span className="sb-num sb-meta">{String(i + 1).padStart(2, "0")}</span>
           <h3 className="sb-step-t">{s.title}</h3>
-          <p className="sb-step-d sb-body">
-            {s.detail}
-            <span className="sb-seen">Vu dans : {s.seen}</span>
-          </p>
+          <div className="sb-step-d">
+            <SkillTags label={s.title} skills={s.skills} />
+          </div>
         </li>
       ))}
     </ol>
@@ -156,6 +155,24 @@ export default function App() {
                 </a>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="sb-page sb-process" id="competences" aria-labelledby="competences-h">
+          <header className="pf-skills-h" data-sb-reveal>
+            <h2 className="sb-h2" id="competences-h">
+              Ma spécialisation : systèmes, réseaux et cybersécurité
+            </h2>
+            <p className="sb-body">C'est le métier que je veux apprendre en alternance. Je m'entraîne sur Root Me, TryHackMe et Cisco Packet Tracer.</p>
+          </header>
+          <Skills />
+          <div className="pf-more-skills" data-sb-reveal>
+            {MORE_SKILLS.map((g) => (
+              <div key={g.title}>
+                <h3 className="pf-group-t">{g.title}</h3>
+                <SkillTags label={g.title} skills={g.skills} initialCount={6} />
+              </div>
+            ))}
           </div>
         </section>
 
@@ -242,12 +259,6 @@ export default function App() {
 
       <div className="sb-root">
         <main className="sb-page">
-          <section className="sb-process" id="competences" aria-labelledby="competences-h">
-            <h2 className="sb-h2 sb-process-h" id="competences-h" data-sb-reveal>
-              Compétences
-            </h2>
-            <Skills />
-          </section>
           <section className="sb-contact" id="contact" aria-labelledby="contact-h">
             <h2 className="sb-h2" id="contact-h" data-sb-reveal>
               Une alternance à proposer ?

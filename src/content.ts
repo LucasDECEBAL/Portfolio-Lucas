@@ -60,25 +60,28 @@ export const EDUCATION = [
   },
 ]
 
-export const SKILLS = [
-  {
-    title: "Développement web",
-    detail: "HTML, CSS, JavaScript, PHP, Python et SQL.",
-    seen: "Main Line Bounce, Kernova",
-  },
-  {
-    title: "Systèmes et réseaux",
-    detail: "Linux, Windows Server, Cisco Packet Tracer et VMware.",
-    seen: "Kernova",
-  },
-  {
-    title: "Automatisation",
-    detail: "n8n et Make, reliés à des services d'IA et à Notion.",
-    seen: "Veille IA automatisée",
-  },
+/** Spécialisation visée : affichée en premier et en grand. */
+export const CORE_SKILLS = [
   {
     title: "Cybersécurité",
-    detail: "Des notions, mises en pratique sur la configuration de sécurité des sites web.",
-    seen: "WebShield",
+    skills: ["Analyse de surface d'attaque", "Analyse de logs", "Nmap", "Sécurisation des entrées", "Gestion des secrets", "Root Me", "TryHackMe", "Hygiène et bonnes pratiques"],
   },
+  {
+    title: "Systèmes",
+    skills: ["Linux (Ubuntu, AlmaLinux)", "Windows Server 2025", "Windows 10/11", "Hyper-V", "VMware", "Supervision"],
+  },
+  {
+    title: "Réseaux",
+    skills: ["Cisco Packet Tracer", "TCP/IP", "Modèle OSI", "VLAN", "DHCP", "DNS", "SSH", "Routeur", "Switch", "ACL", "NAT", "OSPF", "EIGRP", "RIPv2"],
+  },
+]
+
+export const MORE_SKILLS = [
+  { title: "Cloud", skills: ["AWS", "Azure"] },
+  { title: "Scripts et automatisation", skills: ["Bash", "PowerShell", "Python", "n8n", "Make", "VBA"] },
+  {
+    title: "Développement web",
+    skills: ["HTML / CSS", "JavaScript", "TypeScript", "PHP", "SQL", "Git / GitHub", "MongoDB", "WordPress", "Netlify", "Stripe", "Google Ads"],
+  },
+  { title: "Outils et langues", skills: ["Notion", "Trello", "Microsoft Office", "SAP (découverte)", "Anglais intermédiaire", "Italien débutant"] },
 ]
