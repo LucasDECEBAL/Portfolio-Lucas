@@ -25,6 +25,14 @@ export const CARDS = [
     href: GITHUB + "/WebShield",
   },
   {
+    title: "CVE Watch",
+    kind: "Python · GitHub Actions",
+    status: "Projet personnel",
+    blurb: "Veille qui récupère les avis de sécurité du CERT-FR (ANSSI), garde les produits surveillés et envoie une synthèse sur Discord.",
+    image: "cve-watch.webp",
+    href: GITHUB + "/cve-watch",
+  },
+  {
     title: "Veille IA automatisée",
     kind: "n8n · Make · OpenAI · Notion",
     status: "Automatisation",
