@@ -29,7 +29,7 @@ export const CARDS: { title: string; kind: string; status: string; blurb: string
     title: "WebShield",
     kind: "Python · Cybersécurité",
     status: "Projet personnel",
-    blurb: "Scanner qui vérifie les en-têtes, les cookies et les redirections d'un site, puis produit un rapport lisible.",
+    blurb: "Scanner qui vérifie les en-têtes, les cookies et les redirections d'un site. Mes corrections ont fait passer Main Line Bounce de 20 à 68/100.",
     image: "webshield.webp",
     href: GITHUB + "/WebShield",
   },
