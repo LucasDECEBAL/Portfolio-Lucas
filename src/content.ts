@@ -73,7 +73,7 @@ export const EDUCATION = [
 export const CORE_SKILLS = [
   {
     title: "Cybersécurité",
-    skills: ["Analyse de surface d'attaque", "Analyse de logs", "Veille CVE (CERT-FR)", "Nmap (en TP)", "Sécurisation des entrées", "Gestion des secrets", "Root Me : 8 défis résolus", "TryHackMe : 5 salles terminées", "Hygiène et bonnes pratiques"],
+    skills: ["Analyse de surface d'attaque", "Analyse de logs", "Veille CVE (CERT-FR)", "Nmap", "Sécurisation des entrées", "Gestion des secrets", "Root Me : 8 défis résolus", "TryHackMe : 5 salles terminées", "Hygiène et bonnes pratiques"],
   },
   {
     title: "Systèmes",
@@ -81,12 +81,12 @@ export const CORE_SKILLS = [
   },
   {
     title: "Réseaux",
-    skills: ["Cisco Packet Tracer (en TP)", "VLAN", "ACL", "NAT", "OSPF", "EIGRP", "DHCP", "DNS", "TCP/IP", "Modèle OSI", "SSH", "Routeur", "Switch", "RIPv2"],
+    skills: ["Cisco Packet Tracer", "VLAN", "ACL", "NAT", "OSPF", "EIGRP", "DHCP", "DNS", "TCP/IP", "Modèle OSI", "SSH", "Routeur", "Switch", "RIPv2"],
   },
 ]
 
 export const MORE_SKILLS = [
-  { title: "Cloud", skills: ["AWS (notions)", "Azure (notions)"] },
+  { title: "Cloud", skills: ["AWS", "Azure"] },
   { title: "Scripts et automatisation", skills: ["Bash", "PowerShell", "Python", "n8n", "Make", "VBA"] },
   {
     title: "Développement web",
