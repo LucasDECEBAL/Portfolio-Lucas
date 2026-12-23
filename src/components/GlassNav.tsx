@@ -1,4 +1,4 @@
-/* Essai "liquid glass" : le menu flotte en haut de l'écran et déforme ce qui passe derrière, comme une lentille. */
+/* Menu "liquid glass" : il flotte et déforme ce qui passe derrière, comme une lentille. */
 import * as React from "react"
 
 const LINKS = [
