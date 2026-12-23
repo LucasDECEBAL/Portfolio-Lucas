@@ -39,3 +39,20 @@
 }
 .sy-sep{border-top:1px solid var(--line)}
 
+/* Captures en bichromie : les noirs deviennent bleus, les blancs restent blancs.
+   Au survol ou au focus, le projet retrouve ses vraies couleurs. */
+.sb-shot,.sy-root .sy-cimg,.sy-root .sy-win{isolation:isolate}
+.sb-shot{position:relative}
+.sb-shot img,.sy-root .sy-cimg img,.sy-root .sy-win img{filter:grayscale(1) contrast(1.15);transition:filter .5s cubic-bezier(.2,.7,.2,1),clip-path 1s cubic-bezier(.2,.7,.2,1)}
+.sb-shot::after,.sy-root .sy-cimg::after,.sy-root .sy-win::after{content:'';position:absolute;inset:0;background:#2236d9;mix-blend-mode:screen;pointer-events:none;transition:opacity .5s cubic-bezier(.2,.7,.2,1)}
+.sy-root .sy-cimg::after{inset:6px}
+.sy-root .sy-win::after{inset:1.2cqw}
+@media (hover:hover){
+  .sb-spec:hover .sb-shot img,.sy-root .sy-card:hover .sy-cimg img,.sy-root .sy-win:hover img{filter:none}
+  .sb-spec:hover .sb-shot::after,.sy-root .sy-card:hover .sy-cimg::after,.sy-root .sy-win:hover::after{opacity:0}
+}
+.sy-root .sy-card:focus-visible .sy-cimg img{filter:none}
+.sy-root .sy-card:focus-visible .sy-cimg::after{opacity:0}
+@media (prefers-reduced-motion:reduce){
+  .sb-shot img,.sb-shot::after,.sy-root .sy-cimg img,.sy-root .sy-cimg::after,.sy-root .sy-win img,.sy-root .sy-win::after{transition:none}
+}
