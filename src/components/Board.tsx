@@ -75,10 +75,11 @@ const hit = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.
 /** Lays the board out over a W x H hero. `quiet` are the copy's boxes in hero CSS pixels: the board leaves
     every cell that touches one empty, and the word sits in the free band between the top and bottom copy. */
 export function layoutBoard(W: number, H: number, quiet: Rect[], dpr: number, word: string): BoardLayout {
-  // on phones the copy spans the column, so its quiet zones run edge to edge (no slivers of switches beside it)
-  if (W < 600) quiet = quiet.map((q) => ({ x: 0, y: q.y, w: W, h: q.h }))
-  const top = quiet.filter((q) => q.y + q.h / 2 < H / 2)
-  const bottom = quiet.filter((q) => q.y + q.h / 2 >= H / 2)
+  // les textes réservent toute la largeur, jusqu'au bord du bloc : le panneau reste un rectangle net
+  const isTop = (q: Rect) => q.y + q.h / 2 < H / 2
+  quiet = quiet.map((q) => (isTop(q) ? { x: 0, y: 0, w: W, h: q.y + q.h } : { x: 0, y: q.y, w: W, h: H - q.y }))
+  const top = quiet.filter((q) => q.y === 0)
+  const bottom = quiet.filter((q) => q.y > 0)
   const bandTop = Math.max(0, ...top.map((q) => q.y + q.h))
   const bandBottom = Math.min(H, ...bottom.map((q) => q.y))
   const band = Math.max(40, bandBottom - bandTop)
