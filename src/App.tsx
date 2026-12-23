@@ -3,6 +3,7 @@ import * as React from "react"
 import Blueprint from "./components/Blueprint"
 import { Board, clamp01, damp, reduced } from "./components/Board"
 import { ContactCard } from "./components/ContactCard"
+import { GlassNav } from "./components/GlassNav"
 import { HoverButton } from "./components/HoverButton"
 import { SkillTags } from "./components/SkillTags"
 import { CARDS, CORE_SKILLS, CV, EDUCATION, EMAIL, EXPERIENCE, GITHUB, LOOKING_FOR, MORE_SKILLS, NAME, image } from "./content"
@@ -120,6 +121,7 @@ export default function App() {
 
   return (
     <>
+      <GlassNav />
       <div className={"sb-root" + (ready ? " is-ready" : "")}>
         <section ref={heroRef} className="sb-hero" style={{ minHeight: "min(100svh, 900px)" }} id="top">
           <Board hostRef={heroRef} word="LUCAS" armed={fontsOk} onReady={onReady} />
@@ -128,12 +130,6 @@ export default function App() {
               <span className="sb-mark" aria-hidden="true" />
               {NAME}
             </a>
-            <nav className="sb-nav sb-in" aria-label="Navigation principale" data-quiet style={delay("0.2s")}>
-              <a href="#competences">Compétences</a>
-              <a href="#projets">Projets</a>
-              <a href="#experience">Parcours</a>
-              <a href="#contact">Contact</a>
-            </nav>
           </header>
           <h1 className="pf-h1" data-quiet>
             <span className="sb-vh">{NAME}. </span>
