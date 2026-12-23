@@ -93,4 +93,5 @@ export const MORE_SKILLS = [
   },
   { title: "Outils", skills: ["Notion", "Trello", "Microsoft Office", "SAP (découverte)"] },
   { title: "Langues", skills: ["Anglais intermédiaire, pratiqué avec un client américain", "Français, langue maternelle", "Italien débutant"] },
+  { title: "Mobilité", skills: ["Permis de conduire", "Île-de-France"] },
 ]
