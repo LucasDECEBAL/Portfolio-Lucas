@@ -2,7 +2,6 @@
 import * as React from "react"
 import Blueprint from "./components/Blueprint"
 import { Board, clamp01, damp, reduced } from "./components/Board"
-import { ChartSpecimen, PaySpecimen } from "./components/Specimens"
 import { CARDS, CV, EMAIL, EXPERIENCE, GITHUB, LINKEDIN, NAME, SKILLS, image } from "./content"
 
 const delay = (d: string) => ({ "--d": d }) as React.CSSProperties
@@ -22,7 +21,7 @@ function useFonts() {
 }
 
 /** Les blocs apparaissent quand ils arrivent à l'écran. */
-function useReveal(onChart: () => void) {
+function useReveal() {
   React.useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {
@@ -30,7 +29,6 @@ function useReveal(onChart: () => void) {
           if (!isIntersecting) continue
           target.classList.add("is-in")
           target.setAttribute("data-in", "")
-          if ((target as HTMLElement).dataset.sbReveal === "chart") onChart()
           io.unobserve(target)
         }
       },
@@ -38,7 +36,7 @@ function useReveal(onChart: () => void) {
     )
     document.querySelectorAll("[data-sb-reveal],[data-rv]").forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [onChart])
+  }, [])
 }
 
 /** Chaque compétence se déplie et allume son interrupteur au défilement, avec amorti. */
@@ -95,8 +93,7 @@ export default function App() {
   const heroRef = React.useRef<HTMLElement>(null)
   const fontsOk = useFonts()
   const [ready, setReady] = React.useState(false)
-  const [chartLive, setChartLive] = React.useState(false)
-  useReveal(React.useCallback(() => setChartLive(true), []))
+  useReveal()
   const onReady = React.useCallback(() => setReady(true), [])
   const mail = "mailto:" + EMAIL
 
@@ -148,9 +145,31 @@ export default function App() {
           </h2>
           <article className="sb-project" data-sb-reveal>
             <div className="sb-ptext">
+              <h3 className="sb-h2">Kernova</h3>
+              <p className="sb-body">
+                Plateforme pour apprendre l'informatique en pratiquant : 273 cours, un terminal Linux simulé et un simulateur réseau (adressage, routage, pare-feu, DNS), sans compte ni abonnement.
+              </p>
+              <p className="sb-meta sb-credit">HTML, CSS, JavaScript, 34 suites de tests</p>
+              <div className="sb-actions">
+                <a className="sb-cta sb-cta-blue" href="https://lucasdecebal.github.io/kernova/" {...external}>
+                  Voir le site
+                </a>
+                <a className="sb-cta sb-cta-ink" href={GITHUB + "/kernova"} {...external}>
+                  Code source
+                </a>
+              </div>
+            </div>
+            <div className="sb-spec">
+              <span className="sb-shot">
+                <img src={image("kernova.webp")} alt="Accueil de Kernova, avec une leçon dans un terminal" width={1440} height={900} loading="lazy" />
+              </span>
+            </div>
+          </article>
+          <article className="sb-project is-flip" data-sb-reveal>
+            <div className="sb-ptext">
               <h3 className="sb-h2">Main Line Bounce</h3>
               <p className="sb-body">
-                Site e-commerce en ligne, créé pour une entreprise américaine de location de châteaux gonflables. Panier, paiement Stripe et référencement. Essayez le bouton.
+                Site e-commerce en ligne, créé pour une entreprise américaine de location de châteaux gonflables. Panier, paiement Stripe, clés API protégées et référencement.
               </p>
               <p className="sb-meta sb-credit">HTML, CSS, JavaScript, Stripe, Netlify</p>
               <div className="sb-actions">
@@ -166,27 +185,6 @@ export default function App() {
               <span className="sb-shot">
                 <img src={image("mainlinebounce.webp")} alt="Page d'accueil du site Main Line Bounce" width={1400} height={637} />
               </span>
-              <PaySpecimen />
-            </div>
-          </article>
-          <article className="sb-project is-flip" data-sb-reveal="chart">
-            <div className="sb-ptext">
-              <h3 className="sb-h2">Kernova</h3>
-              <p className="sb-body">
-                Plateforme pour apprendre l'informatique en pratiquant : 273 cours, un terminal Linux et un simulateur réseau, sans serveur ni compte. Parcourez les leçons sur la courbe.
-              </p>
-              <p className="sb-meta sb-credit">HTML, CSS, JavaScript, 34 suites de tests</p>
-              <div className="sb-actions">
-                <a className="sb-cta sb-cta-blue" href={GITHUB + "/kernova"} {...external}>
-                  Code source
-                </a>
-              </div>
-            </div>
-            <div className="sb-spec">
-              <span className="sb-shot">
-                <img src={image("kernova.webp")} alt="Accueil de Kernova, avec une leçon dans un terminal" width={1440} height={900} loading="lazy" />
-              </span>
-              <ChartSpecimen live={chartLive} />
             </div>
           </article>
         </section>

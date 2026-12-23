@@ -8,13 +8,9 @@
 .sb-root .sb-project{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
 .sb-root .sb-project.is-flip{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
 
-/* La capture réelle, avec la démonstration interactive posée dessus */
 .sb-root .sb-spec{aspect-ratio:auto;place-items:stretch;padding:clamp(16px,3vw,44px)}
 .sb-shot{display:block;overflow:hidden;border-radius:12px;box-shadow:0 24px 48px -20px rgba(6,10,60,.55)}
 .sb-shot img{width:100%;height:auto}
-.sb-spec .sb-pay{width:min(100%,330px);justify-self:end;margin-top:clamp(-150px,-9vw,-56px);margin-right:clamp(0px,1.6vw,24px);position:relative}
-.sb-spec .sb-chart{display:grid;margin-top:clamp(18px,2.2vw,32px)}
-.sb-spec .sb-plot{aspect-ratio:400/110}
 
 /* Cartes Blueprint : les captures sont des interfaces, on garde leur haut */
 .sy-root .sy-cimg img{object-position:top left}
@@ -34,8 +30,6 @@
   .sb-root .sb-logo{white-space:nowrap}
   .sb-root .sb-nav a:not(:first-child){display:none}
   .sb-root .sb-project,.sb-root .sb-project.is-flip{grid-template-columns:minmax(0,1fr)}
-  .sb-spec .sb-pay{justify-self:center;margin:16px 0 0}
-  .sb-spec .sb-plot{aspect-ratio:400/170}
 }
 .sy-sep{border-top:1px solid var(--line)}
 
