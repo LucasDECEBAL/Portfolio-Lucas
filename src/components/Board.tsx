@@ -19,6 +19,11 @@ export function easeInOut(t: number): number {
 
 /** How long one switch takes to flip, in seconds. */
 export const FLIP = 0.34
+/** Reflet sur le prénom : départ après l'ouverture, durée d'un passage, intervalle (s) et demi-largeur de bande. */
+const SHINE_START = 2.4
+const SHINE_SWEEP = 1.3
+const SHINE_EVERY = 3.2
+const SHINE_WIDTH = 0.13
 
 /** Hand-drawn letters, 7 switches wide and 11 tall, two-switch strokes. */
 export const GLYPHS: Record<string, string[]> = {
@@ -174,6 +179,8 @@ export function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObj
     let L: BoardLayout | null = null
     let n = 0
     let on = new Uint8Array(0)
+    // interrupteurs du prénom et leur position (0 à gauche, 1 à droite), pour le reflet
+    let home = new Float32Array(0)
     let from = new Float32Array(0)
     let start = new Float32Array(0)
     let lean = new Float32Array(0)
@@ -193,9 +200,17 @@ export function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObj
       const c = i % L.cols
       return waveAt + ((c + (i - c) / L.cols) / (L.cols + L.rows)) * 0.55
     }
+    // reflet : une bande diagonale traverse le prénom, éteint puis rallume ce qu'elle croise
+    const shine = (x: number) => {
+      const t = clock - waveAt - SHINE_START
+      if (still || t < 0) return 0
+      const front = ((t % SHINE_EVERY) / SHINE_SWEEP) * (1 + SHINE_WIDTH * 2) - SHINE_WIDTH
+      return easeInOut(clamp01((1 - Math.abs(x - front) / SHINE_WIDTH) * 1.8))
+    }
     const pos = (i: number) => {
       const t = clock - start[i]
-      const base = t <= 0 ? from[i] : from[i] + (on[i] - from[i]) * (still ? 1 : easeInOut(t / FLIP))
+      let base = t <= 0 ? from[i] : from[i] + (on[i] - from[i]) * (still ? 1 : easeInOut(t / FLIP))
+      if (home[i] >= 0) base *= 1 - shine(home[i])
       return clamp01(base + lean[i] * (on[i] ? -0.42 : 0.42))
     }
 
@@ -252,17 +267,21 @@ export function Board({ hostRef, word, armed, onReady }: { hostRef: React.RefObj
       cv.dataset.word = [L.word.x, L.word.y, L.word.w, L.word.h].map((v) => v.toFixed(1)).join(",")
       n = L.cols * L.rows
       on = new Uint8Array(n)
+      home = new Float32Array(n).fill(-1)
       from = new Float32Array(n)
       start = new Float32Array(n)
       lean = new Float32Array(n)
       drawn = new Float32Array(n).fill(-1)
       const c0 = Math.round((L.word.x - L.ox) / L.pitch)
       const wCells = Math.round(L.word.w / L.pitch)
+      const r0 = Math.round((L.word.y - L.oy) / L.pitch)
       if (waveAt < 0) waveAt = clock
       // relayouts during the opening wave (fonts arriving, the first resize) keep the wave's timing
       const waving = !still && clock < waveAt + 2
       for (const i of L.lit) {
         on[i] = 1
+        const col = i % L.cols
+        home[i] = (col - c0 + ((i - col) / L.cols - r0) * 0.5) / (wCells + 5)
         if (waving) {
           const c = i % L.cols
           start[i] = waveAt + waveDelay(c, (i - c) / L.cols, c0, wCells)
