@@ -122,3 +122,5 @@
   .pf-card{grid-template-columns:minmax(0,1fr)}
   .pf-card-act{justify-items:start;padding:26px 0 0;border-left:0;border-top:1px solid rgba(244,245,250,.28)}
 }
+.pf-card-row .sb-sw-s{flex:none}
+@media (max-width:979px){.pf-card-row .sb-sw-s:nth-child(n+17){display:none}}
