@@ -256,7 +256,7 @@ export default function App() {
             ))}
           </div>
         </section>
-        <Rows id="experience" title="Expérience" intro="Un site livré à un client américain et un stage de découverte." rows={EXPERIENCE} />
+        <Rows id="experience" title="Expérience" intro="Un serveur Windows administré en projet scolaire, un site livré à un client américain et un stage de découverte." rows={EXPERIENCE} />
         <Rows id="formation" title="Formation" intro="En Bachelor, avant une 3e année en alternance." rows={EDUCATION} />
         <div className="sy-sep">
           <Blueprint />
