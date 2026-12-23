@@ -1,0 +1,41 @@
+/* Compléments propres au portfolio, par-dessus les deux modèles. */
+.sb-actions{display:flex;flex-wrap:wrap;gap:12px}
+.sb-root .sb-cta-line{background:transparent;color:var(--sb-white);box-shadow:inset 0 0 0 1px #8b9af6}
+.sb-root .sb-cta-blue{background:var(--sb-cobalt);color:var(--sb-white)}
+.sb-root .sb-cta-ink{background:transparent;color:var(--sb-ink);box-shadow:inset 0 0 0 1px var(--sb-cobalt)}
+.sb-work-h{margin-bottom:calc(clamp(64px,9vw,140px) * -1 + clamp(28px,3.4vw,52px))}
+.sb-root .sb-work{padding:clamp(40px,5vw,80px) var(--sb-g) clamp(72px,10vw,160px)}
+.sb-root .sb-project{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.sb-root .sb-project.is-flip{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+
+/* La capture réelle, avec la démonstration interactive posée dessus */
+.sb-root .sb-spec{aspect-ratio:auto;place-items:stretch;padding:clamp(16px,3vw,44px)}
+.sb-shot{display:block;overflow:hidden;border-radius:12px;box-shadow:0 24px 48px -20px rgba(6,10,60,.55)}
+.sb-shot img{width:100%;height:auto}
+.sb-spec .sb-pay{width:min(100%,330px);justify-self:end;margin-top:clamp(-150px,-9vw,-56px);margin-right:clamp(0px,1.6vw,24px);position:relative}
+.sb-spec .sb-chart{display:grid;margin-top:clamp(18px,2.2vw,32px)}
+.sb-spec .sb-plot{aspect-ratio:400/110}
+
+/* Cartes Blueprint : les captures sont des interfaces, on garde leur haut */
+.sy-root .sy-cimg img{object-position:top left}
+.sy-root.sy-block .sy-sec{border-top:0;padding-top:0}
+.sy-root.sy-block .sy-sec.sy-line{border-top:1px solid var(--line);padding-top:clamp(64px,11vh,128px)}
+/* Textes utiles au recruteur : plus grands et plus contrastés que dans le modèle */
+.sy-root .sy-rwork{font-size:14px;letter-spacing:0;text-transform:none;line-height:1.55}
+.sy-root .sy-ryear,.sy-root .sy-ckind{font-size:12px}
+.sy-root .sy-label p{font-size:13px;letter-spacing:0;text-transform:none;opacity:1}
+.sy-root .sy-ckind,.sy-root .sy-cblurb{opacity:1}
+.sy-root .sy-cblurb{font-size:17px}
+
+.sb-root .sb-step-d{max-width:44ch}
+.sb-seen{display:block;margin-top:6px;color:var(--sb-cobalt)}
+
+@media (max-width:719px){
+  .sb-root .sb-logo{white-space:nowrap}
+  .sb-root .sb-nav a:not(:first-child){display:none}
+  .sb-root .sb-project,.sb-root .sb-project.is-flip{grid-template-columns:minmax(0,1fr)}
+  .sb-spec .sb-pay{justify-self:center;margin:16px 0 0}
+  .sb-spec .sb-plot{aspect-ratio:400/170}
+}
+.sy-sep{border-top:1px solid var(--line)}
+
