@@ -21,9 +21,9 @@ export function easeInOut(t: number): number {
 export const FLIP = 0.34
 /** Reflet sur le prénom : départ après l'ouverture, durée d'un passage, intervalle (s) et demi-largeur de bande. */
 const SHINE_START = 2.4
-const SHINE_SWEEP = 1.3
-const SHINE_EVERY = 3.2
-const SHINE_WIDTH = 0.13
+const SHINE_SWEEP = 1.2
+const SHINE_EVERY = 2.8
+const SHINE_WIDTH = 0.06
 
 /** Hand-drawn letters, 7 switches wide and 11 tall, two-switch strokes. */
 export const GLYPHS: Record<string, string[]> = {
