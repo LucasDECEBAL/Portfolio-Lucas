@@ -37,6 +37,7 @@ export function GlassNav() {
       <nav
         ref={ref}
         className="pf-glass"
+        data-bend={bend || undefined}
         aria-label="Navigation principale"
         style={bend ? { backdropFilter: `url(#${id}) blur(3px) saturate(1.4)` } : undefined}
       >
